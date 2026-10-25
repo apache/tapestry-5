@@ -32,3 +32,26 @@ clean.delete generateGrammarSource.outputDirectory
 compileJava {
     options.fork(memoryMaximumSize: '512m')
 }
+// The root project runs every module on TestNG; the property expression tests are JUnit 5.
+test {
+    useJUnitPlatform {
+        excludeTags 'default-charset'
+    }
+}
+
+// Parsing must not depend on the platform default charset, which is not UTF-8 everywhere before Java 18.
+task testDefaultCharset(type: Test) {
+    description = 'Runs the tests tagged default-charset under a US-ASCII default charset.'
+    group = 'verification'
+
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+
+    useJUnitPlatform {
+        includeTags 'default-charset'
+    }
+
+    systemProperty 'file.encoding', 'US-ASCII'
+}
+
+check.dependsOn testDefaultCharset
