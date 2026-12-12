@@ -566,7 +566,8 @@ public abstract class SeleniumTestCase extends Assert implements Selenium
     /**
      * Returns the WebDriver wait timeout in seconds.
      *
-     * Either default vaule (15L) or set via system properties (selenium.wait.timeout).
+     * Either default value ({@link #WEBDRIVER_WAIT_TIMEOUT}) or set via testng.xml / system property
+     * ({@link TapestryTestConstants#WEBDRIVER_WAIT_TIMEOUT_PARAMETER}).
      */
     public long getWaitTimeout() {
         return this.webdriverWaitTimeout;
