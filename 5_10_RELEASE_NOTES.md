@@ -82,6 +82,11 @@ If you need to use Underscore.js or jQuery, they're automatically available for 
 
 # New/Changed Features
 
+*   TAP5-2806: Property expressions accept every Java identifier character and parse the same under any default charset.
+    A character no Java name can contain is now a parse error.
+
+*   TAP5-2808: Property expressions allow ranges in lists, maps and method arguments, e.g. `[1..3, 5]` or `pick(1..count)`.
+
 *   TAP5-2826: allow null for render variables
 
 *   TAP5-2827: tapestry-code DOM Xpath support
@@ -104,3 +109,5 @@ If you need to use Underscore.js or jQuery, they're automatically available for 
 *   TAP5-2836: Updating JavaScript libraries:
     *   Require.js: 2.2.0 -> 2.3.8
     *   Underscore.js: 1.13.7 -> 1.13.8
+
+*   TAP5-2842: A method call in a property expression resolves to the declared method, not to a bridge method with an erased return type.
