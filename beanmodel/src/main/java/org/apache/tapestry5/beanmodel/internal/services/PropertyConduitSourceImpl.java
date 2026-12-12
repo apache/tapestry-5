@@ -1310,27 +1310,10 @@ public class PropertyConduitSourceImpl implements PropertyConduitSource
 
             while (true)
             {
-                // getMethods() returns them in no particular order. A bridge method has an erased return type,
-                // so it is used only when nothing else matches: javac makes a public method inherited from a
-                // non-public class reachable through a bridge alone.
+                Method method = selectMethod(searchType.getMethods(), methodName, parameterCount);
 
-                Method bridge = null;
-
-                for (Method method : searchType.getMethods())
-                {
-                    if (method.getParameterTypes().length == parameterCount
-                            && method.getName().equalsIgnoreCase(methodName))
-                    {
-                        if (!method.isBridge())
-                            return method;
-
-                        if (bridge == null)
-                            bridge = method;
-                    }
-                }
-
-                if (bridge != null)
-                    return bridge;
+                if (method != null)
+                    return method;
 
                 // TAP5-330
                 if (searchType != Object.class)
@@ -1609,6 +1592,47 @@ public class PropertyConduitSourceImpl implements PropertyConduitSource
                 expression, root);
 
         return new NullPointerException(message);
+    }
+
+    /**
+     * Selects the method a property expression invokes, by name ignoring case and by parameter count.
+     * A declared method wins over a bridge method, because a bridge method has an erased return type.
+     * A bridge method is used only when nothing else matches. Among bridge methods, the one with the
+     * most specific return type wins.
+     *
+     * @param methods
+     *         the candidates, in any order, as {@link Class#getMethods()} returns them
+     * @return the selected method, or null if none matches
+     */
+    static Method selectMethod(Method[] methods, String methodName, int parameterCount)
+    {
+        Method bridge = null;
+
+        for (Method method : methods)
+        {
+            if (method.getParameterTypes().length == parameterCount
+                    && method.getName().equalsIgnoreCase(methodName))
+            {
+                if (!method.isBridge())
+                {
+                    return method;
+                }
+
+                // A covariant bridge in a non-public superclass may come first, with an erased return type.
+
+                if (bridge == null || isMoreSpecific(method.getReturnType(), bridge.getReturnType()))
+                {
+                    bridge = method;
+                }
+            }
+        }
+
+        return bridge;
+    }
+
+    private static boolean isMoreSpecific(Class type, Class than)
+    {
+        return type != than && than.isAssignableFrom(type);
     }
 
     private static String toUniqueId(Method method)
