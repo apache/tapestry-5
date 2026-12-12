@@ -899,7 +899,8 @@ public class PropertyConduitCharacterizationTest
                     Arguments.of("!emptyItems", true),
                     Arguments.of("!0", true),
                     Arguments.of("!number", false),
-                    Arguments.of("![]", true));
+                    Arguments.of("![]", true),
+                    Arguments.of("!1..2", false));
         }
 
         @ParameterizedTest
