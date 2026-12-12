@@ -15,6 +15,9 @@ pipeline {
     options {
         timeout(time: 2, unit: 'HOURS')
         skipStagesAfterUnstable()
+        // A newer build of the same branch aborts this one. Two builds on one agent would fight over
+        // the integration test ports, and the older build's result is outdated anyway.
+        disableConcurrentBuilds(abortPrevious: true)
     }
 
     stages {
