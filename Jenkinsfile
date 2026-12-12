@@ -2,12 +2,15 @@ pipeline {
     agent none
 
     environment {
-        GRADLE_OPTS = '-Dci=true -Dfile.encoding=UTF-8 -Dselenium.wait.timeout=30'
+        GRADLE_OPTS = '-Dci=true -Dfile.encoding=UTF-8 -Dtapestry.wait-timeout=30'
     }
 
     options {
         timeout(time: 90, unit: 'MINUTES')
         skipStagesAfterUnstable()
+        // A newer build of the same branch aborts this one. Two builds on one agent would fight over
+        // the integration test ports, and the older build's result is outdated anyway.
+        disableConcurrentBuilds(abortPrevious: true)
     }
 
     stages {
