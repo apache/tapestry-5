@@ -160,29 +160,30 @@ tasks.named('check') {
 // The default testNG run uses jQuery + Require.js (the most common production config).
 // These three tasks exercise the other combinations. They are NOT wired into 'check'
 // and run only via the 'continuousIntegration' task in the root build.
+// The ports are 100 above master's, so a javax and a master build on one agent do not collide.
 
 [
     [
         name: 'testWithJqueryAndRequireJsDisabled',
         provider: 'jquery',
         requireJs: 'false',
-        port: '9091',
-        sslPort: '8444'
+        port: '9191',
+        sslPort: '8544'
     ],
     [
         name: 'testWithPrototypeAndRequireJsEnabled',
         provider: 'prototype',
         requireJs: 'true',
-        port: '9092',
+        port: '9192',
         sslPort:
-        '8445'
+        '8545'
     ],
     [
         name: 'testWithPrototypeAndRequireJsDisabled',
         provider: 'prototype',
         requireJs: 'false',
-        port: '9093',
-        sslPort: '8446'
+        port: '9193',
+        sslPort: '8546'
     ]
 ].each { cfg ->
     tasks.register(cfg.name, Test) {

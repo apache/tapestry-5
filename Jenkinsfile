@@ -2,7 +2,8 @@ pipeline {
     agent none
 
     environment {
-        GRADLE_OPTS = '-Dci=true -Dfile.encoding=UTF-8 -Dtapestry.wait-timeout=30'
+        // The test ports are 100 above master's, so a javax and a master build on one agent do not collide.
+        GRADLE_OPTS = '-Dci=true -Dfile.encoding=UTF-8 -Dtapestry.wait-timeout=30 -Dtapestry.port=9190 -Dtapestry.ssl-port=8543'
     }
 
     options {
