@@ -79,8 +79,13 @@ public class KaptchaField extends AbstractField
 
         validationTracker.recordInput(this, userValue);
 
-        if (TapestryInternalUtils.isEqual(image.getCaptchaText(), userValue))
+        final String captchaText = image.getCaptchaText();
+        image.clearCaptchaText();
+        
+        if (userValue != null && captchaText != null &&
+                TapestryInternalUtils.isEqual(captchaText, userValue)) {
             return;
+        }
 
         validationTracker.recordError(this, messages.get("tapestry-incorrect-captcha"));
     }
