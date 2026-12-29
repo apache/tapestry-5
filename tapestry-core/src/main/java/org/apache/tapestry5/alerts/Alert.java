@@ -18,6 +18,7 @@ import org.apache.tapestry5.ioc.internal.util.InternalUtils;
 import org.apache.tapestry5.json.JSONObject;
 
 import java.io.Serializable;
+import java.util.Locale;
 import java.util.concurrent.atomic.AtomicLong;
 
 /**
@@ -96,7 +97,7 @@ public class Alert implements Serializable
     public JSONObject toJSON()
     {
         JSONObject result = new JSONObject("message", message,
-                "severity", severity.name().toLowerCase(), "markup", markup );
+                "severity", severity.name().toLowerCase(Locale.ROOT), "markup", markup );
 
         if (duration == Duration.TRANSIENT)
         {
