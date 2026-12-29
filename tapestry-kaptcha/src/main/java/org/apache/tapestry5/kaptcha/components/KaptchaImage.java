@@ -128,4 +128,9 @@ public class KaptchaImage
         };
 
     }
+    
+    public void clearCaptchaText() {
+        this.captchaText = null;
+    }
+    
 }
